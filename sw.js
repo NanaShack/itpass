@@ -1,4 +1,4 @@
-const CACHE = "itpass-v1";
+const CACHE = "itpass-v2";
 const FILES = ["./", "index.html", "app.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png",
   "data/exam.js", "data/lessons.js", "data/q-strategy.js", "data/q-management.js", "data/q-technology.js"];
 self.addEventListener("install", e => {
