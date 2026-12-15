@@ -573,8 +573,8 @@ function vStats() {
   const predOk = av && av.total >= X.mock.passTotal && X.fields.every(f => av.f[f.id] >= X.mock.passField);
   const tags = Object.keys(X.tags);
   let h = `<div class="stack" style="gap:14px"><div><div class="eyebrow">成績</div><h1>合格への距離</h1></div>
-  <div class="sheet stack"><div class="row between"><div><div class="eyebrow">合格予測（直近${av ? av.n : 3}回の模試平均）</div><div class="score" style="font-size:44px">${av ? av.total : "—"}<small> / ${X.mock.max}</small></div></div>${av ? `<span class="chip ${predOk ? "ok" : "ng"}">${predOk ? (av.total >= X.mock.safe ? "安全圏" : "合格圏") : "あと少し"}</span>` : ""}</div>
-  ${av ? `<div class="stats3">${X.fields.map(f => `<div class="stat"><b style="color:${av.f[f.id] < X.mock.passField ? "var(--ng)" : "inherit"}">${av.f[f.id]}</b><span>${f.name}</span></div>`).join("")}</div>` : ""}
+  <div class="sheet stack"><div class="row between"><div><div class="eyebrow">合格予測（直近${av ? av.n : 3}回の模試平均）</div><div class="score" style="font-size:44px">${av ? av.total : "—"}<small> / ${X.mock.max}</small></div></div>${av ? `<span class="chip ${predOk ? "ok" : "ng"}">${predOk ? (av.total >= X.mock.safe ? "安全圏" : "合格圏") : av.total < X.mock.passTotal ? "あと" + (X.mock.passTotal - av.total) + "点" : "分野の点が不足"}</span>` : ""}</div>
+  ${av ? `<div class="stats3">${X.fields.map(f => `<div class="stat"><b style="color:${av.f[f.id] < X.mock.passField ? "var(--ng)" : "inherit"}">${av.f[f.id]}</b><span>${f.name.replace(/系$/, "")}</span></div>`).join("")}</div>` : ""}
   ${ms.length ? trend(ms) : `<p class="small muted">模試を受けると、ここに予測と得点の推移が出ます。</p>`}${bookMsg() ? `<p class="note">${bookMsg()}</p>` : ""}</div>
   <div class="sheet stack"><div class="row between"><div><div class="eyebrow">勉強時間（累計）</div><div class="tbig">${hm(totalSec())}</div></div><div style="text-align:right"><div class="eyebrow">今日</div><div class="num" style="font-size:18px;font-weight:600">${hm(todaySec())}</div></div></div>
   ${weekChart()}<div class="legend"><span><i style="background:var(--accent)"></i>アプリ</span><span><i style="background:var(--blue)"></i>タイマー・手入力</span><span>単位：分</span></div>
